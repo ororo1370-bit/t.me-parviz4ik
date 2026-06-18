@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Joni Vatan — Медиа-экосистема</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 16px;
+        }
+
+        /* Главный контейнер — имитация приложения */
+        .app-card {
+            max-width: 420px;
+            width: 100%;
+            background: linear-gradient(145deg, #14141e 0%, #1b1b2b 100%);
+            border-radius: 48px 48px 32px 32px;
+            padding: 24px 20px 32px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 215, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Анимированный фон — эффект «дыма» */
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(255, 180, 0, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(200, 50, 50, 0.02) 0%, transparent 40%);
+            animation: ambientDrift 18s infinite alternate ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes ambientDrift {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(10%, 5%) scale(1.2);
+            }
+        }
+
+        /* ===== ВСЕ КОНТЕНТНЫЕ БЛОКИ ПОВЕРХ ФОНА ===== */
+        .app-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Шапка — статус "онлайн" + 10 лет */
+        .header-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.08);
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 230, 118, 0.12);
+            padding: 6px 14px 6px 10px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(0, 230, 118, 0.15);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #00e676;
+            border-radius: 50%;
+            animation: pulseDot 1.8s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.4;
+                transform: scale(0.6);
+            }
+        }
+
+        .status-text {
+            color: #b0b0c8;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .years-badge {
+            background: rgba(255, 215, 0, 0.06);
+            padding: 6px 14px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 215, 0, 0.12);
+            color: #f5d742;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* ГЕРОЙ — название с флагом */
+        .hero-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .hero-title h1 {
+            font-size: 38px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #d0d0e8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            line-height: 1;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.05);
+        }
+
+        .flag-icon {
+            font-size: 28px;
+            line-height: 1;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.2));
+        }
+
+        .sub-headline {
+            color: #8888aa;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.8px;
+            margin-bottom: 28px;
+            padding-left: 2px;
+            border-left: 2px solid rgba(255, 215, 0, 0.3);
+            padding-left: 12px;
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.03), transparent);
+        }
+
+        /* ===== СЕТКА РАЗДЕЛОВ (НЕ КНОПКИ) ===== */
+        .sections-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .section-item {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 24px;
+            padding: 18px 14px 16px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.02), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .section-item:hover::after {
+            opacity: 1;
+        }
+
+        .section-item:active {
+            transform: scale(0.96);
+        }
+
+        .section-icon {
+            font-size: 22px;
+            margin-bottom: 10px;
+            display: block;
+            opacity: 0.9;
+            filter: drop-shadow(0 0 10px rgba(255, 200, 50, 0.1));
+        }
+
+        .section-title {
+            color: #e8e8f0;
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: -0.2px;
+            margin-bottom: 4px;
+        }
+
+        .section-desc {
+            color: #7a7a9a;
+            font-size: 11px;
+            font-weight: 400;
+            opacity: 0.8;
+            letter-spacing: 0.2px;
+        }
+
+        .section-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(255, 215, 0, 0.12);
+            color: #f5d742;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.08);
+        }
+
+        /* Спец-раздел на всю ширину */
+        .section-full {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            background: rgba(255, 215, 0, 0.03);
+            border: 1px solid rgba(255, 215, 0, 0.08);
+            border-radius: 30px;
+            margin-top: 4px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .section-full:active {
+            transform: scale(0.98);
+        }
+
+        .full-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .full-left span {
+            font-size: 20px;
+        }
+
+        .full-left .title {
+            color: #e0e0f0;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .full-left .count {
+            color: #8888bb;
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 2px 12px;
+            border-radius: 30px;
+        }
+
+        .arrow-hint {
+            color: #f5d742;
+            font-size: 18px;
+            opacity: 0.5;
+            transition: 0.3s;
+        }
+
+        .section-full:hover .arrow-hint {
+            opacity: 1;
+            transform: translateX(4px);
+        }
+
+        /* ===== МЕДИА-ПЛЕЕР (функция) ===== */
+        .media-player {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 28px;
+            padding: 16px 18px;
+            margin: 24px 0 22px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.3s;
+        }
+
+        .media-art {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #2a2a3e, #1a1a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 215, 0, 0.05);
+        }
+
+        .media-info {
+            flex: 1;
+        }
+
+        .media-info .track {
+            color: #f0f0ff;
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .media-info .artist {
+            color: #7777aa;
+            font-size: 12px;
+        }
+
+        .media-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .ctrl-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: none;
+            color: #b0b0d0;
+            font-size: 18px;
+            padding: 8px 10px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+            backdrop-filter: blur(4px);
+            border: 1px solid transparent;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(255, 215, 0, 0.06);
+            border-color: rgba(255, 215, 0, 0.1);
+            color: #fff;
+        }
+
+        .ctrl-btn.primary {
+            background: rgba(255, 215, 0, 0.08);
+            color: #f5d742;
+            padding: 8px 18px;
+            font-weight: 600;
+            font-size: 13px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        /* ===== ГОРИЗОНТАЛЬНЫЙ ТРЕК-ЛИСТ (функция) ===== */
+        .horizontal-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 6px 2px 16px;
+            margin-bottom: 6px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .h-item {
+            flex: 0 0 90px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            padding: 14px 8px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.25s;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+        }
+
+        .h-item:active {
+            transform: scale(0.93);
+        }
+
+        .h-item .emoji-big {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .h-item .h-label {
+            color: #c0c0dd;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .h-item .h-meta {
+            color: #666688;
+            font-size: 9px;
+            margin-top: 2px;
+        }
+
+        /* ===== ГЛАВНЫЙ ПРИЗЫВ (НЕ КНОПКА, А РАЗДЕЛ) ===== */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.04), rgba(255, 180, 0, 0.01));
+            border-radius: 40px;
+            padding: 18px 22px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+        }
+
+        .cta-section:active {
+            transform: scale(0.97);
+        }
+
+        .cta-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cta-text .main {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 17px;
+            letter-spacing: -0.2px;
+        }
+
+        .cta-text .sub {
+            color: #8888bb;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .cta-action {
+            background: rgba(255, 215, 0, 0.06);
+            padding: 10px 22px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 215, 0, 0.12);
+            color: #f5d742;
+            font-weight: 500;
+            font-size: 14px;
+            transition: 0.25s;
+            backdrop-filter: blur(4px);
+        }
+
+        .cta-section:hover .cta-action {
+            background: rgba(255, 215, 0, 0.12);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.02);
+        }
+
+        /* ===== АНИМАЦИИ ПРИ ЗАГРУЗКЕ ===== */
+        .app-card {
+            animation: cardEntry 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        @keyframes cardEntry {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .section-item {
+            opacity: 0;
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .section-item:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+        .section-item:nth-child(2) {
+            animation-delay: 0.18s;
+        }
+        .section-item:nth-child(3) {
+            animation-delay: 0.26s;
+        }
+        .section-item:nth-child(4) {
+            animation-delay: 0.34s;
+        }
+        .section-full {
+            animation-delay: 0.42s;
+            opacity: 0;
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .media-player {
+            animation-delay: 0.5s;
+            opacity: 0;
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .cta-section {
+            animation-delay: 0.62s;
+            opacity: 0;
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== МИКРО-ВЗАИМОДЕЙСТВИЯ ===== */
+        .section-item,
+        .section-full,
+        .cta-section,
+        .h-item {
+            transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .section-item:hover,
+        .h-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 215, 0, 0.06);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* адаптив */
+        @media (max-width: 400px) {
+            .app-card {
+                padding: 20px 16px 26px;
+                border-radius: 32px;
+            }
+            .hero-title h1 {
+                font-size: 30px;
+            }
+            .section-item {
+                padding: 14px 12px;
+            }
+            .cta-text .main {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-card">
+
+        <!-- Статус + 10 лет -->
+        <div class="header-status">
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span class="status-text">В эфире</span>
+            </div>
+            <div class="years-badge">10 лет в культуре</div>
+        </div>
+
+        <!-- Заголовок -->
+        <div class="hero-title">
+            <h1>Joni Vatan</h1>
+            <span class="flag-icon">🇹🇯</span>
+        </div>
+        <div class="sub-headline">Таджикское медиа-пространство нового поколения</div>
+
+        <!-- ===== РАЗДЕЛЫ (не кнопки) ===== -->
+        <div class="sections-grid">
+
+            <div class="section-item">
+                <span class="section-icon">🎬</span>
+                <div class="section-title">Клипы</div>
+                <div class="section-desc">4K · премьеры</div>
+                <span class="section-badge">12+</span>
+            </div>
+
+            <div class="section-item">
+                <span class="section-icon">📰</span>
+                <div class="section-title">Новости</div>
+                <div class="section-desc">культура · общество</div>
+                <span class="section-badge">свежие</span>
+            </div>
+
+            <div class="section-item">
+                <span class="section-icon">🎧</span>
+                <div class="section-title">Музыка</div>
+                <div class="section-desc">плейлисты · альбомы</div>
+                <span class="section-badge">хиты</span>
+            </div>
+
+            <div class="section-item">
+                <span class="section-icon">🎙️</span>
+                <div class="section-title">Лайвы</div>
+                <div class="section-desc">концерты · стримы</div>
+                <span class="section-badge">сегодня</span>
+            </div>
+
+        </div>
+
+        <!-- Раздел на всю ширину — "Эксклюзивы" -->
+        <div class="section-full">
+            <div class="full-left">
+                <span>✨</span>
+                <span class="title">Эксклюзивный контент</span>
+                <span class="count">только для подписчиков</span>
+            </div>
+            <span class="arrow-hint">→</span>
+        </div>
+
+        <!-- Медиа-плеер (функция) -->
+        <div class="media-player">
+            <div class="media-art">🎵</div>
+            <div class="media-info">
+                <div class="track">Dilam ba yodat</div>
+                <div class="artist">Joni Vatan · 2026</div>
+            </div>
+            <div class="media-controls">
+                <button class="ctrl-btn">⏸</button>
+                <button class="ctrl-btn primary">▶</button>
+            </div>
+        </div>
+
+        <!-- Горизонтальный скролл-раздел "Тренды" -->
+        <div style="margin: 6px 0 4px; display: flex; justify-content: space-between; align-items: baseline;">
+            <span style="color: #b0b0cc; font-size: 13px; font-weight: 500; letter-spacing: 0.3px;">Популярное в сообществе</span>
+            <span style="color: #666688; font-size: 11px;">→ все</span>
+        </div>
+        <div class="horizontal-scroll">
+            <div class="h-item"><span class="emoji-big">🇹🇯</span><div class="h-label">Созидание</div><div class="h-meta">1.2k</div></div>
+            <div class="h-item"><span class="emoji-big">🎶</span><div class="h-label">Навруз</div><div class="h-meta">876</div></div>
+            <div class="h-item"><span class="emoji-big">📽️</span><div class="h-label">Клип дня</div><div class="h-meta">2.1k</div></div>
+            <div class="h-item"><span class="emoji-big">🏔️</span><div class="h-label">Памир</div><div class="h-meta">543</div></div>
+            <div class="h-item"><span class="emoji-big">🎭</span><div class="h-label">Театр</div><div class="h-meta">321</div></div>
+        </div>
+
+        <!-- Главный призыв — тоже раздел, а не кнопка -->
+        <div class="cta-section">
+            <div class="cta-text">
+                <span class="main">Присоединиться к Joni Vatan</span>
+                <span class="sub">Доступ ко всем разделам и архивам</span>
+            </div>
+            <div class="cta-action">Открыть</div>
+        </div>
+
+        <!-- Микро-футер с доп. функциями (много) -->
+        <div style="display: flex; justify-content: space-between; margin-top: 22px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.03);">
+            <span style="color: #555577; font-size: 10px; letter-spacing: 0.3px;">🔹 8 разделов · 24/7</span>
+            <span style="color: #555577; font-size: 10px; letter-spacing: 0.3px;">🔹 10 лет · 2026</span>
+            <span style="color: #555577; font-size: 10px; letter-spacing: 0.3px;">🔹 сообщество 4.2k</span>
+        </div>
+
+    </div>
+</body>
+</html>
